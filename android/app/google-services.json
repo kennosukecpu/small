@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "1047407903833",
+    "project_id": "elevatedcrm",
+    "storage_bucket": "elevatedcrm.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1047407903833:android:ce97c9bb152507355c9d48",
+        "android_client_info": {
+          "package_name": "com.example.small"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1047407903833-8mi8ke012oavpjm247em50g364rm73sk.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDAPafl0Hh9Qnw-fZYn_Znm1h2Gbrvh2Zo"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1047407903833-8mi8ke012oavpjm247em50g364rm73sk.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
