@@ -5,8 +5,8 @@ import 'auth_service.dart';
 
 final authServiceProvider = Provider<AuthService>(
   (ref) => AuthService(FirebaseAuth.instance),
-
+);
 final authStateProvider = StreamProvider<User?>(
   (ref) => ref.watch(authServiceProvider).authState,
 );
-);
+

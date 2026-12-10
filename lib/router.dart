@@ -38,6 +38,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       final path = state.matchedLocation;
 
       if (!loggedIn && !_publicPaths.contains(path)) return '/login';
+      if (loggedIn && path == '/login') return '/my_page';
       return null;
     },
     routes: [
