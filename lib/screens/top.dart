@@ -15,10 +15,10 @@ class Top extends StatelessWidget {
     return Scaffold(
       body: SingleChildScrollView( child:Column(
         children: [
-          Center(child: Text('マネジメントできないデータをalways contactで、整理と共有が簡単に、コミュニケーションを効率化できます。'),),
-          Center(child: Text('small contact')),
-          Center(child: Text('人数が増えてきて、営業などの管理が難しくなってきた。'),),
-          Center(child: Text('small contactでは営業や顧客管理など個別で管理していたものをツールでまとめて、わかりやすい。')),
+          Padding(padding: EdgeInsets.all(32),child:Center(child: Text('バラバラに保管しているデータをalways contactで、組織内コミュニケーションを効率化できます。'),),),
+          Padding(padding: EdgeInsets.all(16),child:Center(child: Text('small contact')),),
+          Padding(padding: EdgeInsets.all(8), child: Text('人数が増えてきて、営業などの管理が難しくなってきた。'),),
+          Center(child: Text('small contactでは営業や顧客管理など個別で管理していたものをツールでまとめて、上司に報告と確認ができる。')),
           Center(child: Text('モバイルで簡単に確認できる。')),
           Center(child: Text('事業者規模ごとのわかりやすい料金プランです。')),
           Center(child: Text('機能'),),
@@ -37,13 +37,30 @@ class Top extends StatelessWidget {
           Center(child: Text('料金プラン')),
           Center(child: Text('お支払い方法')),
           Center(child: Text('stripeでプランを選び、お支払いください。')),
-          Center(child: const ExpansionTile(title: Text('よくある質問'),
-          children: [
+          Center(child: const ExpansionTile(title: Text('よくある質問'),),),    
           Padding(  padding: EdgeInsets.all(16),
-            child: Text('無料体験はありますか。はい。ございます。'),
-       ) ]),),
-        ],
-      ),),
-    );
+            child: Text('無料体験はありますか。はい。ございます。'), ),
+          Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 16,
+            children:[
+              TextButton(onPressed: () => context.go('/inquiry'),
+               child: const Text('お問い合わせ'),
+               ),
+               TextButton(onPressed: () => context.go('/terms'),
+               child: const Text('利用規約'),
+               ),
+               TextButton(onPressed: () => context.go('/privacy'),
+               child: const Text('プライバシーポリシー'),),
+            ]),
+            const SizedBox(height: 8),
+            const Text('©2026 小高憲之介商事'),
+     ]) ),);
+      
+
+      
+      
+      
+    
   }
 }

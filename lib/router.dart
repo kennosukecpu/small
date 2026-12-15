@@ -1,5 +1,11 @@
 import 'dart:async';
 
+import 'package:small/screens/privacy.dart';
+
+import '../screens/inquiry.dart';
+
+import 'package:small/screens/terms.dart';
+
 import '../screens/top.dart';
 import '../screens/login.dart';
 import '../screens/my_page.dart';
@@ -23,7 +29,16 @@ class _AuthRefresh extends ChangeNotifier {
   }
 }
 
-const _publicPaths = {'/', '/top', '/login'};
+const _publicPaths = {
+  '/',
+  '/top',
+  '/login',
+  '/inquiry',
+  '/privacy',
+  '/terms',
+  '/sales_management',
+  'customer_support',
+};
 
 final routerProvider = Provider<GoRouter>((ref) {
   final auth = FirebaseAuth.instance;
@@ -46,6 +61,17 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(path: '/top', builder: (_, _) => const Top()),
       GoRoute(path: '/login', builder: (_, _) => const Login()),
       GoRoute(path: '/my_page', builder: (_, _) => const MyPage()),
+      GoRoute(path: '/terms', builder: (_, _) => const Terms()),
+      GoRoute(path: '/inquiry', builder: (_, _) => const Inquiry()),
+      GoRoute(path: '/privacy', builder: (_, _) => const Privacy()),
+      GoRoute(
+        path: '/sales_management',
+        builder: (_, _) => const SalesManagement(),
+      ),
+      GoRoute(
+        path: '/costomer_support',
+        builder: (_, _) => const CostomerSupport(),
+      ),
     ],
   );
 });

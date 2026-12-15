@@ -23,8 +23,12 @@ class _MyPageState extends ConsumerState<MyPage> {
           if (context.mounted) context.go('/');
         },
         ),
-        ],
-      ) 
+        ], 
+      ),
+      body: Row(children: [
+          Text(''),
+          Text('a'),
+        ],),
     );
   }
 }
