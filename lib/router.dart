@@ -1,7 +1,8 @@
 import 'dart:async';
 
 import 'package:small/screens/privacy.dart';
-
+import 'package:small/screens/sales_management.dart';
+import 'package:small/screens/customer_support.dart';
 import '../screens/inquiry.dart';
 
 import 'package:small/screens/terms.dart';
@@ -70,7 +71,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       ),
       GoRoute(
         path: '/costomer_support',
-        builder: (_, _) => const CostomerSupport(),
+        builder: (_, _) => const CustomerSupport(),
       ),
     ],
   );
