@@ -7,4 +7,3 @@ create table if not exists product (
 );
 
 create index if not exists idx_product_company_id on product (company_id);
-create index if not exists idx_orders_customer_id on orders (customer_id);

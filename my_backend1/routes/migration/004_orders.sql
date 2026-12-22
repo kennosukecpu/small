@@ -11,4 +11,5 @@ create table if not exists orders (
 );
 
 create index if not exists idx_orders_company_id on orders (company_id);
-create index if not exists idx_customer_id on orders (customer_id);
+create index if not exists idx_orders_customer_id on orders (customer_id);
+create index if not exists idx_orders_product_id on orders(product_id);
