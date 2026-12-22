@@ -1,4 +1,3 @@
-
 import 'package:dart_frog/dart_frog.dart';
 
 Future<Response> onRequest(RequestContext context) async {
@@ -18,6 +17,6 @@ Future<Response> onRequest(RequestContext context) async {
   }
   return Response.json(
     statusCode: 201,
-    body: {'message': '送信しました。'},
+    body: contact_logic,
   );
 }
