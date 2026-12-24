@@ -1,24 +1,24 @@
 import 'package:postgres/postgres.dart';
 
 class ContactRepository {
-  CustomerRepository(this._conn);
+  ContactRepository(this._conn);
 
   final Connection _conn;
 
-  Future<List<Customer>> findAll(String companyId) async {
+  Future<List<ContactRepository>> findAll(String companyId) async {
     final result = await _conn.execute(
       Sql.named('SELECT ... FROM customer WHERE ... ORDER BY ...'),
       parameters: {'companyId': companyId},
     );
-    return result.map((row) => Customer.fromRow(row.toColumnMap())).toList();
+    return result.map((row) => ContactRepository.fromRow(row.toColumnMap())).toList();
   }
 
-  Future<Customer> create(String companyId, String name, String? email) async{
+  Future<ContactRepository> create(String companyId, String name, String? email) async{
     final result = await _conn.execute(
       Sql.named('INSERT INTO customer (...) VALUES (...) RETURNING ...')
       parameters: {...},
     );
-    return Customer fromRow(result first toColumnMap());
+    return ContactRepository .fromRow(result first toColumnMap());
   }}
 
   Future<void> main() async {
@@ -32,7 +32,7 @@ class ContactRepository {
       settings: ConnectionSettings(sslMode: SslMode.disable),
     );
 
-    final repo = CustomerRepository(conn);
+    final repo = ContactRepository(conn);
     
     await conn.close();
   }
