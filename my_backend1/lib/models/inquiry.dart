@@ -1,4 +1,5 @@
 class Inquiry {
+
   Inquiry({
     required this.id,
     required this.companyId,
@@ -9,16 +10,6 @@ class Inquiry {
     required this.status,
     required this.createdAt,
   });
-
-  final String id;
-  final String companyId;
-  final String? customerId;
-  final String name;
-  final String email;
-  final String content;
-  final String status;
-  final DateTime createdAt;
-
   factory Inquiry.fromRow(Map<String, dynamic> row) {
     return Inquiry(
       id: row['id'] as String,
@@ -31,6 +22,15 @@ class Inquiry {
       createdAt: row['created_at'] as DateTime,
     );
   }
+
+  final String id;
+  final String companyId;
+  final String? customerId;
+  final String name;
+  final String email;
+  final String content;
+  final String status;
+  final DateTime createdAt;
   Map<String, dynamic> toJson() {
     return {
       'id': id,

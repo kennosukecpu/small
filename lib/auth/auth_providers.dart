@@ -9,4 +9,3 @@ final authServiceProvider = Provider<AuthService>(
 final authStateProvider = StreamProvider<User?>(
   (ref) => ref.watch(authServiceProvider).authState,
 );
-

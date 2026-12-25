@@ -13,7 +13,6 @@ class TextsNotifier extends AsyncNotifier<List<String>> {
   }
 }
 
-final textsProvider = AsyncNotifierProvider<TextsNotifier, List<String>>
-(TextsNotifier.new);
-
-
+final textsProvider = AsyncNotifierProvider<TextsNotifier, List<String>>(
+  TextsNotifier.new,
+);

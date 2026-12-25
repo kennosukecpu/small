@@ -15,20 +15,20 @@ class _MyPageState extends ConsumerState<MyPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('マイページ'),actions:[
-        IconButton(icon: const Icon(Icons.logout), 
-        tooltip: 'ログアウト',
-        onPressed: () async{
-          await ref.read(authServiceProvider).signOut();
-          if (context.mounted) context.go('/');
-        },
-        ),
-        ], 
+      appBar: AppBar(
+        title: Text('マイページ'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.logout),
+            tooltip: 'ログアウト',
+            onPressed: () async {
+              await ref.read(authServiceProvider).signOut();
+              if (context.mounted) context.go('/');
+            },
+          ),
+        ],
       ),
-      body: Row(children: [
-          Text(''),
-          Text('a'),
-        ],),
+      body: Row(children: [Text(''), Text('a')]),
     );
   }
 }

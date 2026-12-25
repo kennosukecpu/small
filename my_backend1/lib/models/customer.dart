@@ -1,18 +1,11 @@
 class Customer {
+
   Customer({
     required this.id,
     required this.companyId,
     required this.name,
-    this.email,
-    required this.createdAt,
+    required this.createdAt, this.email,
   });
-
-  final String id;
-  final String companyId;
-  final String name;
-  final String? email;
-  final DateTime createdAt;
-
   factory Customer.fromRow(Map<String, dynamic> row) {
     return Customer(
       id: row['id'] as String,
@@ -23,12 +16,19 @@ class Customer {
     );
   }
 
+  final String id;
+  final String companyId;
+  final String name;
+  final String? email;
+  final DateTime createdAt;
+
   Map<String, dynamic> toJson() {
-    return{
+    return {
       'id': id,
       'companyId': companyId,
       'name': name,
       'email': email,
-      'createdAt': createdAt.toIso8601String(),    };
+      'createdAt': createdAt.toIso8601String(),
+    };
   }
 }

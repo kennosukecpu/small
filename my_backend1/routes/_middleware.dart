@@ -1,7 +1,7 @@
 import 'package:dart_frog/dart_frog.dart';
-import 'package:postgres/postgres.dart';
-import 'package:my_backend1/services/customer_service.dart';
 import 'package:my_backend1/repositories/customer_repository.dart';
+import 'package:my_backend1/services/customer_service.dart';
+import 'package:postgres/postgres.dart';
 
 Connection? _connection;
 

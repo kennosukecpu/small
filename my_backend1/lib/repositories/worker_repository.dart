@@ -1,6 +1,5 @@
+import 'package:my_backend1/models/worker.dart';
 import 'package:postgres/postgres.dart';
-
-import '../models/worker.dart';
 
 class WorkerRepository {
   WorkerRepository(this.connection);

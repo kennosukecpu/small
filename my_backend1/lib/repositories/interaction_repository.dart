@@ -1,6 +1,5 @@
+import 'package:my_backend1/models/interaction.dart';
 import 'package:postgres/postgres.dart';
-
-import '../models/interaction.dart';
 
 class InteractionRepository {
   InteractionRepository(this.connection);

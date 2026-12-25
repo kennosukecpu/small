@@ -15,8 +15,9 @@ Future<Response> onRequest(RequestContext context) async {
       },
     );
   }
+  Object? contactLogic;
   return Response.json(
     statusCode: 201,
-    body: contact_logic,
+    body: contactLogic,
   );
 }

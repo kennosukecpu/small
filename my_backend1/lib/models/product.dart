@@ -1,17 +1,12 @@
 class Product {
+
   Product({
     required this.id,
     required this.companyId,
     required this.name,
     required this.createdAt,
   });
-
-  final String id;
-  final String companyId;
-  final String name;
-  final DateTime createdAt;
-
-  factory Product.fromRow(Map<String, dynamic> row)  {
+  factory Product.fromRow(Map<String, dynamic> row) {
     return Product(
       id: row['id'] as String,
       companyId: row['company_id'] as String,
@@ -19,6 +14,11 @@ class Product {
       createdAt: row['created_at'] as DateTime,
     );
   }
+
+  final String id;
+  final String companyId;
+  final String name;
+  final DateTime createdAt;
 
   Map<String, dynamic> toJson() {
     return {
@@ -29,4 +29,3 @@ class Product {
     };
   }
 }
-

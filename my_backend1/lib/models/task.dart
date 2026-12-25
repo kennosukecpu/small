@@ -1,4 +1,5 @@
 class Task {
+
   Task({
     required this.id,
     required this.companyId,
@@ -9,17 +10,7 @@ class Task {
     required this.progress,
     required this.createdAt,
   });
-
-  final String id;
-  final String companyId;
-  final String customerId;
-  final String workerId;
-  final String title;
-  final DateTime dueDate;
-  final int progress;
-  final DateTime createdAt;
-
-  factory Task.fromRow(Map<String, dynamic> row){
+  factory Task.fromRow(Map<String, dynamic> row) {
     return Task(
       id: row['id'] as String,
       companyId: row['company_id'] as String,
@@ -32,7 +23,16 @@ class Task {
     );
   }
 
-  Map<String, dynamic> toJson(){
+  final String id;
+  final String companyId;
+  final String customerId;
+  final String workerId;
+  final String title;
+  final DateTime dueDate;
+  final int progress;
+  final DateTime createdAt;
+
+  Map<String, dynamic> toJson() {
     return {
       'id': id,
       'companyId': companyId,
@@ -41,7 +41,7 @@ class Task {
       'title': title,
       'dueDate': dueDate.toIso8601String(),
       'progress': progress,
-      'createdAt': createdAt.toIso8601String(), 
-         };
+      'createdAt': createdAt.toIso8601String(),
+    };
   }
 }

@@ -36,15 +36,6 @@ class _SalesManagementState extends State<SalesManagement> {
     setState(() => _rows.add(_newRow()));
   }
 
-  void _removeRow(int index) {
-    final row = _rows[index];
-    setState(() => _rows.removeAt(index));
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      for (final c in row.values) {
-        c.dispose();
-      }
-    });
-  }
 
   List<Map<String, String>> get data => [
     for (final row in _rows)
@@ -70,7 +61,7 @@ class _SalesManagementState extends State<SalesManagement> {
         children:[
            Text('アカウント名'),
            SizedBox(height: 12),
-           for (var i = 0; i < _rows.length; i++){
+           for (var i = 0; i < _rows.length; i++)
             Padding(
               key: ObjectKey(_rows[i]),
               padding: const EdgeInsets.only(bottom: 16),
@@ -78,13 +69,27 @@ class _SalesManagementState extends State<SalesManagement> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final entry in _fields.entries)
-                  Expanded(child: Padding(padding: EdgeInsets.only(right: 16),
-                  child: TextFormField(autocorrect: controller: _rows[i][entry.key],
-                  decoration: ,),
-                  ))
-
+                  Expanded(child: Padding
+                  (padding: EdgeInsets.only(right: 16),
+                  child: TextFormField
+                  (controller: _rows[i][entry.key],
+                  decoration: InputDecoration(
+                    labelText: entry.value,
+                    border: const OutlineInputBorder(),
+                  ),
+                  ),
+                  )),
               ],))
-           }
+           ,
+           OutlinedButton.icon(
+            onPressed: _addRow,
+            icon: const Icon(Icons.add),
+            label: const Text('行を追加'),
+           ),
+           const SizedBox(height: 12),
+           FilledButton(
+            onPressed: _sending || _rows.isEmpty ? null : _submit, child: Text(_sending ? '送信中': '送信'),
+            ),
         ]
       )
     );

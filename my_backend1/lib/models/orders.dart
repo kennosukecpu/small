@@ -1,4 +1,5 @@
 class Orders {
+
   Orders({
     required this.id,
     required this.companyId,
@@ -9,16 +10,6 @@ class Orders {
     required this.orderedAt,
     required this.createdAt,
   });
-
-  final String id;
-  final String companyId;
-  final String customerId;
-  final String productId;
-  final int quantity;
-  final String status;
-  final DateTime orderedAt;
-  final DateTime createdAt;
-
   factory Orders.fromRow(Map<String, dynamic> row) {
     return Orders(
       id: row['id'] as String,
@@ -31,6 +22,15 @@ class Orders {
       createdAt: row['created_at'] as DateTime,
     );
   }
+
+  final String id;
+  final String companyId;
+  final String customerId;
+  final String productId;
+  final int quantity;
+  final String status;
+  final DateTime orderedAt;
+  final DateTime createdAt;
 
   Map<String, dynamic> toJson() {
     return {

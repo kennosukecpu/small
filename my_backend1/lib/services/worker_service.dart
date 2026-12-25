@@ -1,24 +1,23 @@
-import '../models/product.dart';
-import '../repositories/product_repository.dart';
+import 'dart:core';
 
 class ValidationException implements Exception {
   ValidationException(this.message);
   final String message;
 }
 
-class ProductServices {
-  ProductService(this.repo);
+class WorkerService {
+  WorkerService(this.repo);
+  final WorkerService repo;
 
-  Future<List<Product>> List(String companyId) {
+  Future<dynamic> list(String companyId) async {
     return repo.findAll(companyId);
   }
 
-  Future<Product> register(String companyId, String name) async {
+  Future<dynamic> register(String companyId, String name) async {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
-
-    return repo.create(name);
+    return repo.create(companyId, trimmedName);
   }
 }

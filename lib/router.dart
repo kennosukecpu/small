@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:small/screens/privacy.dart';
 import 'package:small/screens/sales_management.dart';
 import 'package:small/screens/customer_support.dart';
+
 import '../screens/inquiry.dart';
 
 import 'package:small/screens/terms.dart';

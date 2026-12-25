@@ -1,10 +1,6 @@
 class Company {
+
   Company({required this.id, required this.name, required this.createdAt});
-
-  final String id;
-  final String name;
-  final DateTime createdAt;
-
   factory Company.fromRow(Map<String, dynamic> row) {
     return Company(
       id: row['id'] as String,
@@ -13,10 +9,15 @@ class Company {
     );
   }
 
+  final String id;
+  final String name;
+  final DateTime createdAt;
+
   Map<String, dynamic> toJson() {
     return {
       'id': id,
       'name': name,
-      'createdAt': createdAt.toIso8601String(),  };
+      'createdAt': createdAt.toIso8601String(),
+    };
   }
 }

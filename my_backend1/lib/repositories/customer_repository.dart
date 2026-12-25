@@ -1,6 +1,5 @@
+import 'package:my_backend1/models/customer.dart';
 import 'package:postgres/postgres.dart';
-
-import '../models/customer.dart';
 
 class CustomerRepository {
   CustomerRepository(this.connection);
@@ -24,7 +23,7 @@ class CustomerRepository {
       Sql.named('''
    INSERT INTO customer (company_id, name, email)
    VALUES (@companyId, @name, @email)
-   RETURNING id, company_id, name, email, created_at
+   RETURNING id,company_id, name, email, created_at
 '''),
       parameters: {'companyId': companyId, 'name': name, 'email': email},
     );

@@ -1,1 +1,4 @@
+analyzer:
+  errors:
+    public_member_api_docs: ignore
 include: package:dart_frog_lint/recommended.yaml

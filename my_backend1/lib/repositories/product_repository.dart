@@ -1,6 +1,5 @@
+import 'package:my_backend1/models/product.dart';
 import 'package:postgres/postgres.dart';
-
-import '../models/product.dart';
 
 class ProductRepository {
   ProductRepository(this.connection);

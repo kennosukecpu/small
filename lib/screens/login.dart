@@ -80,9 +80,7 @@ class _LoginState extends ConsumerState<Login> {
             FilledButton(
               onPressed: _loading ? null : _signIn,
               child: const Text('ログイン'),
-
             ),
-            
           ],
         ),
       ),
