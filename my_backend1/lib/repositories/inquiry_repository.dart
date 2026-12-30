@@ -18,7 +18,7 @@ class InquiryRepository {
     return result.map((row) => Inquiry.fromRow(row.toColumnMap())).toList();
   }
 
-  Future<Inquiry> create(String companyId, String name, String? email) async {
+  Future<Inquiry> create(String companyId, String name, String? email, ) async {
     final result = await connection.execute(
       Sql.named('''
      insert into inquiry (id, company_id, name, email, content, status, created_at

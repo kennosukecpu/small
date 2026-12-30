@@ -18,7 +18,7 @@ class CompanyRepository {
     return Company.fromRow(result.first.toColumnMap());
   }
 
-  Future<Company> create(String name) async {
+  Future<Company> create(String name, String trimmedName) async {
     final result = await connection.execute(
       Sql.named('''
         INSERT INTO company (name)
@@ -29,4 +29,6 @@ class CompanyRepository {
     );
     return Company.fromRow(result.first.toColumnMap());
   }
+
+  Future<dynamic> findAll(String companyId) async {}
 }

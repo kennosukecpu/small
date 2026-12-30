@@ -1,6 +1,5 @@
-import 'package:my_backend1/models/customer.dart';
+import 'package:my_backend1/models/company.dart';
 import 'package:my_backend1/repositories/company_repository.dart';
-import 'package:my_backend1/repositories/customer_repository.dart';
 
 class ValidationException implements Exception {
   ValidationException(this.message);
@@ -11,20 +10,18 @@ class CompanyService {
   CompanyService(this.repo);
   final CompanyRepository repo;
 
-  Future<List<Customer>> list(String companyId)
-  return {
-    repo.findAll(companyId);
-  }}
-
-Future<Company> register(
-  String companyId,
-  String name,
-
-) async {
-  final trimmedName = name.trim();
-  if (trimmedName.isEmpty){
-    throw ValidationException('名前を入力してください。');
+  Future<dynamic> list(String companyId) {
+    return repo.findAll(companyId);
   }
-  return repo.create(companyId, trimmedName);
 
+  Future<Company> register(
+    String companyId,
+    String name,
+  ) async {
+    final trimmedName = name.trim();
+    if (trimmedName.isEmpty) {
+      throw ValidationException('名前を入力してください。');
+    }
+    return repo.create(companyId, trimmedName);
+  }
 }

@@ -42,4 +42,6 @@ class InteractionRepository {
     );
     return Interaction.fromRow(result.first.toColumnMap());
   }
+
+  Future<dynamic> findAll(String companyId) async {}
 }

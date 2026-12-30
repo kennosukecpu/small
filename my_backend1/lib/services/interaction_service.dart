@@ -1,9 +1,7 @@
-import 'dart:io';
-
+import 'dart:core';
 import 'package:my_backend1/repositories/interaction_repository.dart';
-import 'package:my_backend1/services/customer_service.dart';
 
-class InteractionService implements Exception {
+class ValidationException implements Exception {
   ValidationException(this.message);
   final String message;
 }
