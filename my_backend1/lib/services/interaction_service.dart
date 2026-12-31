@@ -14,11 +14,12 @@ class InteractionService {
     return repo.findAll(companyId);
   }
 
-  Future<dynamic> register(String companyId, String name) async {
+  Future<dynamic> register(String companyId, String name, String workerId,
+   String content) async {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
-    return repo.create(companyId, trimmedName);
+    return repo.create(companyId, trimmedName, workerId,content,);
   }
 }

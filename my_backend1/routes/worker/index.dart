@@ -1,13 +1,14 @@
 import 'dart:io';
 import 'package:dart_frog/dart_frog.dart';
-import 'package:my_backend1/repositories/product_repository.dart';
 import 'package:my_backend1/repositories/worker_repository.dart';
-import 'package:my_backend1/company_id.dart';
+import 'package:my_backend1/company.dart';
+
+import '../../company_id.dart';
 
 class WorkerController {
   WorkerController(this._repository);
 
-  final ProductRepository _repository;
+  final WorkerRepository _repository;
 
   static final _uuid = RegExp(
     r'^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$',

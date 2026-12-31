@@ -1,6 +1,5 @@
-import 'package:my_backend1/models/customer.dart';
+
 import 'package:my_backend1/models/report.dart';
-import 'package:my_backend1/repositories/customer_repository.dart';
 import 'package:my_backend1/repositories/report_repository.dart';
 
 class ValidationException implements Exception {
@@ -16,25 +15,24 @@ class ReportService {
     return repo.findAll(companyId);
   }
 
-  Future<Customer> register(
+  Future<Report> register(
     String companyId,
     String customerId,
     String workerId,
     String content,
     DateTime createdAt,
   ) async {
-    final trimmedName = name.trim();
-    if (trimmedName.isEmpty) {
+    final trimmedContent = content.trim();
+    if (trimmedContent.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
-    final trimmedEmail = email?.trim();
-    final cleanedEmail = (trimmedEmail == null || trimmedEmail.isEmpty)
-        ? null
-        : trimmedEmail;
 
-    if (cleanedEmail != null && !cleanedEmail.contains('@')) {
-      throw ValidationException('@を入力してください。');
-    }
-    return repo.create(companyId, customerId, workerId, content, createdAt);
+    return repo.create(
+      companyId, 
+      customerId,
+      workerId,
+      content, 
+      createdAt
+      );
   }
 }

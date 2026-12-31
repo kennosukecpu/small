@@ -25,9 +25,6 @@ class InquiryService {
     String createdAt,
   ) async {
     final trimmedName = name.trim();
-    final cleanedName = (trimmedName == null || trimmedName.isEmpty)
-        ? null
-        : trimmedName;
     if (trimmedName.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
@@ -40,7 +37,7 @@ class InquiryService {
     if (cleanedEmail != null && !cleanedEmail.contains('@')) {
       throw ValidationException('@を入力してください。');
     }
-    final trimmedContent = name.trim();
+    name.trim();
     if (trimmedName.isEmpty) {
       throw ValidationException('内容を入力してください。');
     }
@@ -48,7 +45,7 @@ class InquiryService {
       companyId,
       customerId,
       name,
-      email,
+      email!,
       content,
       status,
       createdAt,

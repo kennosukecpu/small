@@ -1,4 +1,5 @@
-import 'dart:core';
+import 'package:my_backend1/models/worker.dart';
+import 'package:my_backend1/repositories/worker_repository.dart';
 
 class ValidationException implements Exception {
   ValidationException(this.message);
@@ -7,17 +8,19 @@ class ValidationException implements Exception {
 
 class WorkerService {
   WorkerService(this.repo);
-  final WorkerService repo;
+  final WorkerRepository repo;
 
   Future<dynamic> list(String companyId) async {
     return repo.findAll(companyId);
   }
 
-  Future<dynamic> register(String companyId, String name) async {
+  Future<Worker> register(String companyId, String name, String email) async {
     final trimmedName = name.trim();
+    final trimmedEmail = email.trim();
     if (trimmedName.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
-    return repo.create(companyId, trimmedName);
+
+    return repo.create(companyId, trimmedName, trimmedEmail);
   }
 }

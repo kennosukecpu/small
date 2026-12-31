@@ -1,36 +1,39 @@
-import 'package:my_backend1/models/tasks.dart';
-import 'package:my_backend1/repositories/tasks.dart';
+import 'package:my_backend1/models/task.dart';
+import 'package:my_backend1/repositories/task_repository.dart';
 
 class ValidationException implements Exception {
   ValidationException(this.message);
   final String message;
 }
 
-class TasksService {
-  TasksService(this.repo);
-  final TasksService repo;
+class TaskService {
+  TaskService(this.repo);
+  final TaskRepository repo;
 
-  Future<List<TasksService>> list(String companyId) {
+  Future<List<Task>> list(String companyId) async {
+    _checkCompanyId(companyId);
     return repo.findAll(companyId);
   }
 
-  Future<TasksService> register(
+  Future<Task> register(
     String companyId,
-    String name,
-    String email,
+    String workerId,
+    String customerId,
+    String title,
+    DateTime dueDate,
+    int progress
   ) async {
-    final trimmedName = name.trim();
-    if (trimmedName.isEmpty) {
+    final trimmedTitle = title.trim();
+    if (trimmedTitle.isEmpty) {
       throw ValidationException('名前を入力してください。');
     }
-    final trimmedEmail = email?.trim();
-    final cleanedEmail = (trimmedEmail == null || trimmedEmail.isEmpty)
-        ? null
-        : trimmedEmail;
+    return repo.create(companyId, workerId, customerId, title, dueDate, progress
+    );
+  }
 
-    if (cleanedEmail != null && !cleanedEmail.contains('@')) {
-      throw ValidationException('@を入力してください。');
+  void _checkCompanyId(String companyId) {
+    if (companyId.isEmpty) {
+      throw ValidationException('会社IDがありません。');
     }
-    return repo.create(companyId, trimmedName, cleanedEmail);
   }
 }

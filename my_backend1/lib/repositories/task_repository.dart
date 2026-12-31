@@ -25,14 +25,14 @@ class TaskRepository {
     String customerId,
     String title,
     DateTime dueDate,
-    int progress,
+    int progress
   ) async {
     final result = await _conn.execute(
       Sql.named(
         '''
-INSERT INTO task (company_id, worker_id, customer_id, title, progress,)
+INSERT INTO task (company_id, worker_id, customer_id, dueDate, title, progress)
         VALUES (@companyId, @workerId,@customerId,@title, @dueDate,@progress)
-         RETURNING id, company_id,worker_id,customer_id, title, dueDate, progress 
+         RETURNING id, company_id,worker_id,customer_id, title, due_date, progress,created_at 
          ''',
       ),
       parameters: {

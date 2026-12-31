@@ -18,7 +18,8 @@ class ReportRepository {
     return result.map((row) => Report.fromRow(row.toColumnMap())).toList();
   }
 
-  Future<Report> create(String companyId, String name, String? email) async {
+  Future<Report> create(String companyId, String name, String? email,
+   String content, DateTime createdAt) async {
     final result = await connection.execute(
       Sql.named('''
    insert into report (company_id, name, email)

@@ -29,4 +29,17 @@ class WorkerRepository {
     );
     return Worker.fromRow(result.first.toColumnMap());
   }
+
+  Future<Worker?> findById(String companyId, String id) async {
+    final result = await connection.execute(
+      Sql.named('''
+      select id, comapany_id, name, email, created_at
+      from worker
+      where id = @id AND company_id = @companyId
+'''),
+      parameters: {'id': id, 'companyId': companyId},
+    );
+    if (result.isEmpty) return null;
+    return Worker.fromRow(result.first.toColumnMap());
+  }
 }

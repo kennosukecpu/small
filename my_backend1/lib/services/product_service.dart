@@ -1,4 +1,5 @@
 import 'dart:core';
+import 'package:my_backend1/models/product.dart';
 import 'package:my_backend1/repositories/product_repository.dart';
 
 class ValidationException implements Exception {
@@ -15,7 +16,7 @@ class ProductService {
     return repo.findAll(companyId);
   }
 
-  Future<dynamic> register(String companyId, String name) async {
+  Future<Product> register(String companyId, String name) async {
     final trimmedName = name.trim();
     if (trimmedName.isEmpty) {
       throw ValidationException('名前を入力してください。');
